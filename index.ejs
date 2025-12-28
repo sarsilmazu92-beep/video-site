@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Site</title>
+</head>
+<body>
+  <h1>Video Yükleme</h1>
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Video Başlığı" required />
+    <input type="date" name="date" required />
+    <input type="file" name="video" accept="video/*" required />
+    <button type="submit">Yükle</button>
+  </form>
+
+  <h2>Yüklenen Videolar</h2>
+  <ul>
+    <% videos.forEach(video => { %>
+      <li>
+        <strong><%= video.title %></strong> - <%= video.date %><br/>
+        <video width="320" controls>
+          <source src="/uploads/<%= video.filename %>" type="video/mp4">
+        </video>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
